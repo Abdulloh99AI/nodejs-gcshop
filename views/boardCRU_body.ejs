@@ -1,0 +1,29 @@
+<% if (row) { %>
+    <h1>Board Edit</h1>
+    <form action="/board/update_process" method="post">
+        <input type="hidden" name="board_id" value="<%= row.board_id %>">
+        <input type="hidden" name="type_id" value="<%= typeId %>">
+        <input type="hidden" name="pNum" value="<%= pNum %>">
+        <table border="1">
+            <tr><td>Author</td><td><input type="text" name="loginid" value="<%= row.loginid %>"></td></tr>
+            <tr><td>Password</td><td><input type="password" name="password" value="<%= row.password %>"></td></tr>
+            <tr><td>Title</td><td><input type="text" name="title" value="<%= row.title %>"></td></tr>
+            <tr><td>Content</td><td><textarea name="content"><%= row.content %></textarea></td></tr>
+        </table>
+        <button type="submit">Update</button>
+        <a href="/board/view/<%= typeId %>/<%= pNum %>">Cancel</a>
+    </form>
+<% } else { %>
+    <h1>Board Create</h1>
+    <form action="/board/create_process" method="post">
+        <input type="hidden" name="type_id" value="<%= typeId %>">
+        <table border="1">
+            <tr><td>Author</td><td><input type="text" name="loginid"></td></tr>
+            <tr><td>Password</td><td><input type="password" name="password"></td></tr>
+            <tr><td>Title</td><td><input type="text" name="title"></td></tr>
+            <tr><td>Content</td><td><textarea name="content"></textarea></td></tr>
+        </table>
+        <button type="submit">Save</button>
+        <a href="/board/view/<%= typeId %>/1">Cancel</a>
+    </form>
+<% } %>

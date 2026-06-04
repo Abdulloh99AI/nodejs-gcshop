@@ -1,0 +1,43 @@
+<% if (row) { %>
+<h1>Board Type Edit</h1>
+<form action="/board/type/update_process" method="post">
+    <input type="hidden" name="type_id" value="<%= row.type_id %>">
+<% } else { %>
+<h1>Board Type Create</h1>
+<form action="/board/type/create_process" method="post">
+<% } %>
+    <table border="1">
+        <tr>
+            <td>Title</td>
+            <td><input type="text" name="title" value="<%= row ? row.title : '' %>"></td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td><input type="text" name="description" value="<%= row ? row.description : '' %>"></td>
+        </tr>
+        <tr>
+            <td>Write YN</td>
+            <td>
+                <select name="write_YN">
+                    <option value="Y" <%= row && row.write_YN === 'Y' ? 'selected' : '' %>>Y</option>
+                    <option value="N" <%= row && row.write_YN === 'N' ? 'selected' : '' %>>N</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Reply YN</td>
+            <td>
+                <select name="re_YN">
+                    <option value="Y" <%= row && row.re_YN === 'Y' ? 'selected' : '' %>>Y</option>
+                    <option value="N" <%= row && row.re_YN === 'N' ? 'selected' : '' %>>N</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Num Per Page</td>
+            <td><input type="number" name="numPerPage" value="<%= row ? row.numPerPage : '' %>"></td>
+        </tr>
+    </table>
+    <button type="submit">Save</button>
+    <a href="/board/type/view">Cancel</a>
+</form>

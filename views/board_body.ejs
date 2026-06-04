@@ -1,0 +1,26 @@
+<h1>Board List</h1>
+<a href="/board/create/<%= typeId %>">Create New</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    <% if (rows.length === 0) { %>
+    <tr><td colspan="5">No posts yet. Please write a post.</td></tr>
+    <% } %>
+    <% rows.forEach(row => { %>
+    <tr>
+        <td><%= row.board_id %></td>
+        <td><a href="/board/detail/<%= row.board_id %>/<%= pNum %>"><%= row.title %></a></td>
+        <td><%= row.loginid %></td>
+        <td><%= row.date %></td>
+        <td>
+            <a href="/board/update/<%= row.board_id %>/<%= typeId %>/<%= pNum %>">Edit</a>
+            <a href="/board/delete/<%= row.board_id %>/<%= typeId %>/<%= pNum %>">Delete</a>
+        </td>
+    </tr>
+    <% }) %>
+</table>
